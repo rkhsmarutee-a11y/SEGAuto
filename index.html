@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Engineering Outsourcing Targets | Marutee</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #1e293b;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .filter-group label {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .btn-filter {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            background: #e2e8f0;
+            color: #475569;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-filter.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-filter:hover:not(.active) {
+            background: #cbd5e1;
+        }
+        select.country-select {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            color: #333;
+            outline: none;
+        }
+        select.country-select:focus {
+            border-color: #3b82f6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 25px;
+            border-top: 5px solid #f59e0b;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .card-header h2 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 1.2rem;
+            max-width: 75%;
+        }
+        .badges {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: flex-end;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .tier-1 .badge { background: #e0f2fe; color: #0284c7; border-top-color: #0284c7; }
+        .tier-2 .badge { background: #f3e8ff; color: #7e22ce; border-top-color: #7e22ce; }
+        .card.tier-1 { border-top: 5px solid #0284c7; }
+        .card.tier-2 { border-top: 5px solid #7e22ce; }
+        
+        .detail-row {
+            margin: 8px 0;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        .detail-row strong {
+            color: #1e293b;
+            display: inline-block;
+            width: 80px;
+        }
+        
+        .scope-box {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 6px 6px 0;
+            flex-grow: 1;
+        }
+        .scope-box h3 {
+            margin-top: 0;
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        .scope-box p {
+            margin: 0 0 15px 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #475569;
+        }
+        
+        /* Links */
+        .links {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+        }
+        .links a {
+            text-decoration: none;
+            color: #ffffff;
+            background: #334155;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            text-align: center;
+            flex: 1;
+        }
+        .links a:hover {
+            background: #0f172a;
+        }
+        .links a.linkedin {
+            background: #0a66c2;
+        }
+        .links a.linkedin:hover {
+            background: #004182;
+        }
+        
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+            font-size: 1.2rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Global E-Mobility & Powertrain Targets</h1>
+        <p>Interactive Directory for Marutee Automotive</p>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="controls">
+        <div class="filter-group">
+            <label>Filter by Tier:</label>
+            <button class="btn-filter active" data-filter-tier="all">All</button>
+            <button class="btn-filter" data-filter-tier="tier-1">Tier 1</button>
+            <button class="btn-filter" data-filter-tier="tier-2">Tier 2</button>
+        </div>
+        
+        <div class="filter-group">
+            <label for="countryFilter">Filter by Country:</label>
+            <select id="countryFilter" class="country-select">
+                <option value="all">All Countries</option>
+                <option value="🇨🇳 China">🇨🇳 China</option>
+<option value="🇩🇪 Germany">🇩🇪 Germany</option>
+<option value="🇫🇷 France">🇫🇷 France</option>
+<option value="🇬🇧 UK">🇬🇧 UK</option>
+<option value="🇮🇳 India">🇮🇳 India</option>
+<option value="🇯🇵 Japan">🇯🇵 Japan</option>
+<option value="🇰🇷 South Korea">🇰🇷 South Korea</option>
+<option value="🇸🇬 Singapore">🇸🇬 Singapore</option>
+<option value="🇺🇸 USA">🇺🇸 USA</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="grid" id="cardGrid">
+        
+    <div class="card tier-1" data-tier="tier-1" data-country="🇩🇪 Germany">
+        <div class="card-header">
+            <h2>Robert Bosch GmbH - (Mobility Division)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇩🇪 Germany</div>
+        <div class="detail-row"><strong>Location:</strong> Gerlingen (HQ) | Hildesheim (Rotating Machines Plant) | Schwieberdingen</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators, 48V, Electrification — MOST DIRECT GLOBAL RIVAL to SEG</p>
+            <h3>Pitch / Notes</h3>
+            <p>Confirmed Jan 2025 as EVP & President Bosch Research — Gerlingen HQ. Bosch Mobility (61% of €90.3B revenue FY2024) is SEG's parent company origin — SEG was carved out of Bosch SG division in 2018. Bosch Hildesheim plant makes starter motors and alternators = direct SEG competitor in hardware. Pitch: 'We support your former division SEG Automotive Bangalore — we'd like to offer the same rotating machine engineering support to Bosch Mobility.'</p>
+        </div>
+        <div class="links">
+            <a href="https://www.bosch-mobility.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/showcase/boschmobility" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇩🇪 Germany">
+        <div class="card-header">
+            <h2>Continental AG / Vitesco Technologies</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇩🇪 Germany</div>
+        <div class="detail-row"><strong>Location:</strong> Regensburg (Vitesco HQ) | Hanover + Frankfurt (Continental HQ)</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>48V Systems, Electrification, Powertrain — adjacent competitor to SEG</p>
+            <h3>Pitch / Notes</h3>
+            <p>Vitesco Technologies (spun out of Continental 2021) is a direct competitor to SEG in 48V systems and electrification targeting same OEM base. Vitesco HQ: Regensburg, Germany. LinkedIn search: 'Vitesco Technologies Engineering Director 48V electrification Regensburg' typically returns 6-10 profiles. Continental/Vitesco is actively restructuring (job cuts 2024-25) = outsource opportunity.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.vitesco-technologies.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/vitesco-technologies" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇩🇪 Germany">
+        <div class="card-header">
+            <h2>MAHLE GmbH</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇩🇪 Germany</div>
+        <div class="detail-row"><strong>Location:</strong> Stuttgart (HQ) | Gaildorf (E-Motor Plant) | multiple Germany plants</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>E-Machines, Electrification, Mild Hybrid Architecture — growing SEG competitor</p>
+            <h3>Pitch / Notes</h3>
+            <p>MAHLE Stuttgart HQ develops e-machines and mild hybrid architectures — direct competitor to SEG in electrification segment. MAHLE acquired Delphi Technologies' thermal business and is expanding e-motor division. LinkedIn search: 'MAHLE Stuttgart Engineering Director e-motor electrification'. Email: firstname.lastname@mahle.com confirmed via LeadIQ.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.mahle.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/mahle" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇫🇷 France">
+        <div class="card-header">
+            <h2>Valeo SA</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇫🇷 France</div>
+        <div class="detail-row"><strong>Location:</strong> Paris La Défense (HQ) | Cergy (R&D electrification) | 64 R&D centres globally</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>48V Mild Hybrid, Electrification, E-Machines, Starters (iBSG) — DIRECT SEG competitor in 48V</p>
+            <h3>Pitch / Notes</h3>
+            <p>Dora Khosrof CONFIRMED as Valeo Group media contact — email and phone published in Sep 2025 press release. For engineering services approach, Valeo PR is a useful intro pathway to their engineering leadership. Valeo 2024: €21.5B revenue, 106,100 employees, 64 R&D centres. 48V iBSG (Integrated Belt Starter Generator) is Valeo's direct competing product to SEG's 48V BRM. CRITICAL pitch: 'We support SEG Automotive Bangalore — your main 48V competitor — and can offer the same engineering capacity to Valeo's electrification centre.'</p>
+        </div>
+        <div class="links">
+            <a href="https://www.valeo.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/valeo" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇫🇷 France">
+        <div class="card-header">
+            <h2>Valeo SA — Valeo Power Division</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇫🇷 France</div>
+        <div class="detail-row"><strong>Location:</strong> Cergy (Electrification R&D) | Créteil | Val d'Oise | France</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>48V Mild Hybrid, E-Machines, iBSG — DIRECT competitor to SEG's 48V BRM</p>
+            <h3>Pitch / Notes</h3>
+            <p>Valeo Power Division directly competes with SEG in 48V systems and e-machines. Division head reporting to Valeo Group CEO Christophe Périllat. LinkedIn search: 'Valeo Power Division VP Engineering electrification France' yields 4-8 senior profiles. Valeo is actively building out India too (€200M announced Feb 2026) — dual India + Europe outreach angle available.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.valeo.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/valeo" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇯🇵 Japan">
+        <div class="card-header">
+            <h2>DENSO Corporation</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇯🇵 Japan</div>
+        <div class="detail-row"><strong>Location:</strong> Kariya, Aichi (HQ + Global R&D) | Anjo (Electrification Innovation Centre)</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators, 48V, Electrification — #2 global auto supplier</p>
+            <h3>Pitch / Notes</h3>
+            <p>CONFIRMED: Hirotsugu Takeuchi = DENSO CTO as of 2024 executive restructuring announcement (Dec 2023 press release). DENSO is the world's 2nd largest auto supplier ($47.9B revenue). CTO leads all R&D including Electrification Innovation Centre at Anjo, opened June 2020. DENSO hires IIT graduates since 2018 = India talent pipeline = warm outreach angle for Bangalore engineering services. Entry via DENSO India first (diin.hrd.a2d@ap.denso.com), then escalate globally.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.denso.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/denso" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇯🇵 Japan">
+        <div class="card-header">
+            <h2>DENSO Corporation - (North America)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇯🇵 Japan</div>
+        <div class="detail-row"><strong>Location:</strong> Southfield, Michigan (N. America HQ) | 50 sites, 27,000+ employees</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators, 48V, Electrification — Electric Components BU</p>
+            <h3>Pitch / Notes</h3>
+            <p>CONFIRMED: Alfonso Trevino named Business Unit Lead for Electric Components, DENSO North America — Jan 27, 2025 official DENSO press release. Electric Components BU = direct SEG competitor territory (alternators, starters, 48V). Southfield Michigan HQ. Also confirmed: Sergio Pujols = VP Green Business Group Electrification DENSO NA. Both approachable for engineering services discussion.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.denso.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/denso" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇯🇵 Japan">
+        <div class="card-header">
+            <h2>Hitachi Astemo Ltd. - (now: Astemo Ltd.)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇯🇵 Japan</div>
+        <div class="detail-row"><strong>Location:</strong> Tokyo (HQ) | Wixom Michigan (new Americas HQ, 2027) | Farmington Hills MI (current)</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Powertrain Systems, EV Powertrain, Chassis — mega-supplier</p>
+            <h3>Pitch / Notes</h3>
+            <p>CONFIRMED: Harsha Badarinarayan = VP Advanced Engineering, Astemo Americas — named in June 2025 official press release presenting new mobility technology. Astemo (formerly Hitachi Astemo) is a 80,000-employee mega-supplier — Hitachi+Honda JV. Investing $95M in new Wixom Michigan HQ (2025 press release). VP Advanced Engineering = key contact for engineering services. Indian name = LinkedIn approachable. Astemo Americas CEO: Tim Clark.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.hitachiastemo.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/hitachi-astemo" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇯🇵 Japan">
+        <div class="card-header">
+            <h2>Mitsubishi Electric Corporation - (Automotive Products)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇯🇵 Japan</div>
+        <div class="detail-row"><strong>Location:</strong> Chiyoda, Tokyo (HQ) | Himeji (Automotive Products Plant)</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators, Rotating Electrical Machines — OEM & aftermarket</p>
+            <h3>Pitch / Notes</h3>
+            <p>Mitsubishi Electric Automotive Products Division (Himeji plant) makes starter motors and alternators directly competing with SEG. Japan HQ: Chiyoda, Tokyo. LinkedIn search: 'Mitsubishi Electric Automotive Products Director Engineering Japan'. Email domain: @melco.com (Japan) or @melco-sales.com. Approach via Mitsubishi Electric India also (see India sheet) for dual-track.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.mitsubishielectric.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/mitsubishi-electric-automotive-america-inc-" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇨🇳 China">
+        <div class="card-header">
+            <h2>UAES (United Automotive Electronic Systems) - (Bosch-SAIC JV)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇨🇳 China</div>
+        <div class="detail-row"><strong>Location:</strong> Shanghai (HQ + R&D) | multiple China plants</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Automotive Electrification, Engine Management — China JV with Bosch in electrification space</p>
+            <h3>Pitch / Notes</h3>
+            <p>UAES is a 50:50 JV between Bosch and SAIC Group — makes engine management and electrification components for China market. China is SEG's most significant growth market (ZMJ is SEG's owner). Shanghai R&D centre. LinkedIn: 'UAES Engineering Director Shanghai electrification'. Approach with: 'We support Bosch's carved-out SEG division in Bangalore — we can offer identical capability to UAES.'</p>
+        </div>
+        <div class="links">
+            <a href="http://www.uaes.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/united-automotive-electronic-systems-co.-ltd." target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇨🇳 China">
+        <div class="card-header">
+            <h2>Prestolite Electric - (Broad-Ocean Motor Group)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇨🇳 China</div>
+        <div class="detail-row"><strong>Location:</strong> Beijing (HQ) | Michigan USA (Americas ops) | Growing global footprint</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators, Commercial Vehicle & Bus EV Systems — China + global</p>
+            <h3>Pitch / Notes</h3>
+            <p>Prestolite Electric (Broad-Ocean Motor Group) is a significant global competitor to SEG in commercial vehicle and bus starting/charging systems — named in Grand View Research as a key aftermarket rival. Growing global footprint via China+1 strategy. Americas HQ: Michigan. LinkedIn search: 'Prestolite Electric Engineering Director'. Approach as engineering partner for international market localisation support.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.prestolite.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/prestolite-electric" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇰🇷 South Korea">
+        <div class="card-header">
+            <h2>Hyundai Mobis Co. Ltd.</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇰🇷 South Korea</div>
+        <div class="detail-row"><strong>Location:</strong> Seoul (HQ) | Magok Technical Centre | Namyang R&D Centre</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Hybrid Starter Generator, EV Powertrain Components, Electrification</p>
+            <h3>Pitch / Notes</h3>
+            <p>Hyundai Mobis named in Hybrid Starter Generator market alongside SEG. Magok Technical Centre (Seoul) and Namyang R&D centre are key engineering hubs. Hyundai Mobis supplies Hyundai-Kia exclusively with powertrain components. LinkedIn search: 'Hyundai Mobis Engineering Director electrification Seoul Namyang'. Also has India operations (Chennai + Pune) — dual-track outreach.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.mobis.co.kr" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/hyundai-mobis" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇸🇬 Singapore">
+        <div class="card-header">
+            <h2>DENSO International Asia Pte. Ltd.</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇸🇬 Singapore</div>
+        <div class="detail-row"><strong>Location:</strong> 51 Science Park Road, The Aries, Science Park II, Singapore 117586</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators — Singapore regional HQ, 9-country distribution</p>
+            <h3>Pitch / Notes</h3>
+            <p>DENSO International Asia Singapore (Reg: 199806227C) = DENSO's Asia & Oceania regional HQ. Has on-site starter motor and alternator engineering/repair function — confirmed direct SEG competitor in Singapore. TOP TARGET for ODC pitch from Singapore. LinkedIn search: 'DENSO International Asia Singapore Engineering Director OR VP'. Science Park II = engineering decision-makers on-site.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.denso.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/denso" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇺🇸 USA">
+        <div class="card-header">
+            <h2>BorgWarner Inc. - (PowerDrive Systems / Charging)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇺🇸 USA</div>
+        <div class="detail-row"><strong>Location:</strong> Auburn Hills MI (HQ) | Hazel Park MI (Battery) | Dearborn MI | Anderson SC</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>48V Hybrid, EV Drivetrain, Inverters, Battery Charging — direct electrification competitor</p>
+            <h3>Pitch / Notes</h3>
+            <p>CONFIRMED: Joseph F. Fadool = President & CEO BorgWarner Inc. — named on official site-information legal page and IAA Mobility 2025 booth. BorgWarner is listed as a key competitor to SEG alongside Bosch, DENSO and Valeo. NYSE: BWA. $14.2B revenue. $20M Michigan expansion for EV R&D (2023). PowerDrive Systems division (integrated e-drive modules) = direct 48V/EV competitor to SEG. Approach via Engineering Director IPEC Bangalore (see India sheet) first.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.borgwarner.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/borgwarner" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇺🇸 USA">
+        <div class="card-header">
+            <h2>BorgWarner Inc. - (PowerDrive Systems)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇺🇸 USA</div>
+        <div class="detail-row"><strong>Location:</strong> Auburn Hills MI | Morse Systems (Hazel Park MI) | Seneca SC</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>EV Drivetrain, 48V Mild Hybrid, Integrated Drive Modules — electrification</p>
+            <h3>Pitch / Notes</h3>
+            <p>CONFIRMED LinkedIn profile: 'Global Chief Engineer, Validation' at BorgWarner — responsible for global validation across Americas, Europe, Asia/Pacific and China. Products: Power Electronics, Controllers, BEV drive modules and hybrid powertrain. 500+ LinkedIn connections. Key validation/testing engineering contact for electrification division. Engineering services pitch for FEA and validation simulation support.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.borgwarner.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/borgwarner" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-1" data-tier="tier-1" data-country="🇺🇸 USA">
+        <div class="card-header">
+            <h2>DENSO North America - (Electric Components)</h2>
+            <div class="badges">
+                <span class="badge tier-1">Tier 1</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇺🇸 USA</div>
+        <div class="detail-row"><strong>Location:</strong> Southfield MI (Americas HQ) | Battle Creek MI | Athens TN | 50 US sites</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators, 48V, Electric Components — #2 global auto supplier</p>
+            <h3>Pitch / Notes</h3>
+            <p>CONFIRMED: Sergio Pujols named Business Unit VP for Green Business Group Electrification — Jan 27, 2025 DENSO North America press release. Green Business Group = DENSO's electrification, thermal and EV segment. Pujols oversees Electric Power Conversion BU and Electric Power Source BU — both direct SEG competitor domains. DENSO NA: 27,000+ employees, $11.7B revenue FY2024.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.denso.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/denso" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-2" data-tier="tier-2" data-country="🇩🇪 Germany">
+        <div class="card-header">
+            <h2>HELLA GmbH & Co. KGaA - (now FORVIA HELLA)</h2>
+            <div class="badges">
+                <span class="badge tier-2">Tier 2</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇩🇪 Germany</div>
+        <div class="detail-row"><strong>Location:</strong> Lippstadt (HQ + R&D) | Frankfurt | Germany-wide</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>48V Power Electronics, Vehicle Electrification — adjacent to SEG's 48V domain</p>
+            <h3>Pitch / Notes</h3>
+            <p>HELLA/FORVIA competes with SEG in 48V power electronics and vehicle electrification. HQ: Lippstadt, Germany. HELLA India has a Global Electronics Development Centre in Pune. LinkedIn search: 'FORVIA HELLA Engineering Director power electronics Lippstadt'. Revenue: €7.3B. Email: firstname.lastname@hella.com confirmed. Both Germany HQ and Pune India routes available.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.hella.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/hella" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-2" data-tier="tier-2" data-country="🇩🇪 Germany">
+        <div class="card-header">
+            <h2>ZF Friedrichshafen AG</h2>
+            <div class="badges">
+                <span class="badge tier-2">Tier 2</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇩🇪 Germany</div>
+        <div class="detail-row"><strong>Location:</strong> Friedrichshafen (HQ) | Schweinfurt (E-Drive) | multiple Germany plants</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Hybrid Starter Generator, Electrification, Transmission — named alongside SEG in HSG market</p>
+            <h3>Pitch / Notes</h3>
+            <p>ZF named in Hybrid Starter Generator market alongside SEG, Bosch, DENSO, Valeo and Continental. ZF's Schweinfurt facility focuses on e-drive systems. ZF Aftermarket is a separate division with overlap in rotating electrical replacement parts. Revenue: €43.8B. LinkedIn search: 'ZF Friedrichshafen Engineering Director electrification Schweinfurt'. ZF India (Pune) also approachable — see India contacts.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.zf.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/zf-group" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-2" data-tier="tier-2" data-country="🇬🇧 UK">
+        <div class="card-header">
+            <h2>Lucas TVS Ltd. - (JV: TVS Group + Lucas Industries UK)</h2>
+            <div class="badges">
+                <span class="badge tier-2">Tier 2</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇬🇧 UK</div>
+        <div class="detail-row"><strong>Location:</strong> Padi, Chennai India (HQ+R&D) | UK parent brand presence | Europe export markets</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators, Auto Electricals — DIRECT product competition to SEG</p>
+            <h3>Pitch / Notes</h3>
+            <p>Lucas TVS is a TVS Group + Lucas Industries (UK) JV — direct competitor to SEG in starters and alternators for OEM and aftermarket. Showcased new technology at IAA Transportation 2024 (Grand View Research confirmed). Europe exports make them relevant for European engineering standards. Chennai R&D = India-accessible. Pitch via Chennai first, reference UK brand heritage.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.lucastvs.in" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/lucas-tvs" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-2" data-tier="tier-2" data-country="🇫🇷 France">
+        <div class="card-header">
+            <h2>Valeo Service - (Aftermarket Division)</h2>
+            <div class="badges">
+                <span class="badge tier-2">Tier 2</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇫🇷 France</div>
+        <div class="detail-row"><strong>Location:</strong> Paris (HQ) | 19 distribution platforms worldwide</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Aftermarket Starter Motors, Alternators, 48V Components — direct aftermarket SEG competitor</p>
+            <h3>Pitch / Notes</h3>
+            <p>Valeo Service (aftermarket division) competes directly with SEG's OE-quality aftermarket products in replacement starters and alternators across Europe. 19 distribution platforms globally. LinkedIn search: 'Valeo Service Engineering Director aftermarket Paris'. Approach after establishing Valeo Power (OEM) contact — use same relationship for aftermarket engineering services.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.valeo.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/valeo" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-2" data-tier="tier-2" data-country="🇺🇸 USA">
+        <div class="card-header">
+            <h2>WAI Global - (Worldwide Automotive Industries)</h2>
+            <div class="badges">
+                <span class="badge tier-2">Tier 2</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇺🇸 USA</div>
+        <div class="detail-row"><strong>Location:</strong> Florida HQ (USA) | Bangalore India (engineering) | Global distribution</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Aftermarket Starter Motors, Alternators, Rotating Electricals — direct aftermarket SEG competitor</p>
+            <h3>Pitch / Notes</h3>
+            <p>WAI Global = leading global aftermarket distributor of starter motors, alternators, and rotating electrical components. Named by Grand View Research as direct SEG aftermarket competitor. India operations in Bangalore = dual-track approach available. LinkedIn search: 'WAI Global Engineering Director OR VP Bangalore OR Florida'. Pitch as engineering design partner for new product development and remanufacture specs.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.waiglobal.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/wai-global" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-2" data-tier="tier-2" data-country="🇺🇸 USA">
+        <div class="card-header">
+            <h2>PHINIA Inc. - (Delphi Technologies Spin-off)</h2>
+            <div class="badges">
+                <span class="badge tier-2">Tier 2</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇺🇸 USA</div>
+        <div class="detail-row"><strong>Location:</strong> Auburn Hills MI (HQ) | former BorgWarner Delphi Technologies business</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Fuel Systems, Starters, Ignition — combustion powertrain competitor adjacent to SEG</p>
+            <h3>Pitch / Notes</h3>
+            <p>PHINIA was spun out of BorgWarner in July 2023 — contains former Delphi Technologies combustion powertrain businesses including starter/charging systems. NYSE: PHIN. HQ: Auburn Hills MI. ZoomInfo confirms multiple employees migrated from BorgWarner. LinkedIn search: 'PHINIA Inc. Engineering Director Auburn Hills'. Pitch as engineering services partner for combustion-to-electrification transition programmes.</p>
+        </div>
+        <div class="links">
+            <a href="https://www.phinia.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/phinia" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-2" data-tier="tier-2" data-country="🇮🇳 India">
+        <div class="card-header">
+            <h2>Minda Autoelektrik Ltd. - (Spark Minda SMAD)</h2>
+            <div class="badges">
+                <span class="badge tier-2">Tier 2</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇮🇳 India</div>
+        <div class="detail-row"><strong>Location:</strong> Bawal, Haryana (Plant + R&D) | Greater Noida (Design Centre) | Gurgaon (HQ)</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators — CLOSEST India Tier 2 equivalent to SEG</p>
+            <h3>Pitch / Notes</h3>
+            <p>CONFIRMED: CEO of Minda Autoelektrik — India's dedicated domestic starter motor & alternator manufacturer. Identical product line to SEG. Uses Virtual Product Validation (FEA) = direct outsource pathway. Technology from Magneton Czech Republic = international engineering standards. Approach: 'We support SEG Automotive Bangalore — your direct global competitor. We can offer the same FEA and rotating machine engineering services to your Bawal team.'</p>
+        </div>
+        <div class="links">
+            <a href="https://sparkminda.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/sparkminda" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+    <div class="card tier-2" data-tier="tier-2" data-country="🇮🇳 India">
+        <div class="card-header">
+            <h2>Jumps Auto Industries Ltd.</h2>
+            <div class="badges">
+                <span class="badge tier-2">Tier 2</span>
+            </div>
+        </div>
+        <div class="detail-row"><strong>Country:</strong> 🇮🇳 India</div>
+        <div class="detail-row"><strong>Location:</strong> Gurgaon, Haryana (HQ + Plant) | exports to Europe + North America</div>
+        <div class="scope-box">
+            <h3>Competes In / Scope</h3>
+            <p>Starter Motors, Alternators — ONLY starters & alternators; exports to 50 countries</p>
+            <h3>Pitch / Notes</h3>
+            <p>CONFIRMED LinkedIn profile. Jumps Auto = most direct Indian Tier 2 SEG competitor: ONLY product is starter motors and alternators. Exports to 50 countries including Europe & North America = international engineering standards required. Single decision-maker (founder MD). Gurgaon-based. Pitch: 'We support SEG Automotive Bangalore — your direct global competitor — and we'd like to offer the same rotating machine engineering capability to Jumps.'</p>
+        </div>
+        <div class="links">
+            <a href="https://www.jumpsauto.com" target="_blank">Website</a>
+            <a href="https://www.linkedin.com/company/jumps-auto-industries-ltd." target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </div>
+    
+        <div class="no-results" id="noResultsMsg">No companies found matching the selected criteria.</div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tierButtons = document.querySelectorAll('.btn-filter');
+        const countrySelect = document.getElementById('countryFilter');
+        const cards = document.querySelectorAll('.card');
+        const noResultsMsg = document.getElementById('noResultsMsg');
+        
+        let currentTier = 'all';
+        let currentCountry = 'all';
+
+        function filterCards() {
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const cardTier = card.getAttribute('data-tier');
+                const cardCountry = card.getAttribute('data-country');
+                
+                const tierMatch = (currentTier === 'all' || cardTier === currentTier);
+                const countryMatch = (currentCountry === 'all' || cardCountry === currentCountry);
+                
+                if (tierMatch && countryMatch) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (visibleCount === 0) {
+                noResultsMsg.style.display = 'block';
+            } else {
+                noResultsMsg.style.display = 'none';
+            }
+        }
+
+        // Tier button listeners
+        tierButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                tierButtons.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentTier = e.target.getAttribute('data-filter-tier');
+                filterCards();
+            });
+        });
+
+        // Country select listener
+        countrySelect.addEventListener('change', (e) => {
+            currentCountry = e.target.value;
+            filterCards();
+        });
+    });
+</script>
+
+</body>
+</html>
